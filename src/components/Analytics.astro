@@ -7,7 +7,7 @@ import { GA4_ID as GA_ID } from '../consts';
     <!--
       GA4 boot. We pre-init the queue immediately so calls work, but
       defer loading the actual GA script until the visitor has accepted
-      the cookie banner. Loaded via Partytown so it runs off the main thread.
+      the cookie banner.
     -->
     <script is:inline define:vars={{ GA_ID }}>
       window.dataLayer = window.dataLayer || [];
@@ -24,7 +24,6 @@ import { GA4_ID as GA_ID } from '../consts';
           window.__sptGaLoaded = true;
           const s = document.createElement('script');
           s.async = true;
-          s.type = 'text/partytown';
           s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
           document.head.appendChild(s);
           window.gtag('js', new Date());
