@@ -1,5 +1,6 @@
 # SPT — Draft Marketing Copy
 
+
 > First-pass copy for every page described in `PROJECT_PROPOSAL.md`. Treat as a strong starting draft, not final. Items in `[BRACKETS]` are placeholders the owner must fill or confirm. All claims, stats, customer names, version numbers, and dates are placeholders unless explicitly confirmed.
 >
 > Voice: confident, technically credible, plain-English, manufacturer-aware, retailer-inclusive. No exclamation points. No hype words ("revolutionary," "best-in-class," "game-changer"). Specifics beat adjectives.
