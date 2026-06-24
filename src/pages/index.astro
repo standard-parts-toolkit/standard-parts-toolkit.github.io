@@ -4,7 +4,7 @@ import DualCTA from '../components/DualCTA.astro';
 import JsonLd from '../components/JsonLd.astro';
 import LogoWall from '../components/LogoWall.astro';
 import HeroVisual from '../components/HeroVisual.astro';
-import { SHOPIFY_APP_URL } from '../consts';
+import { shopifyInstallUrl } from '../consts';
 
 const softwareApp = {
   '@context': 'https://schema.org',
@@ -145,7 +145,7 @@ const features = [
           </p>
         </div>
         <div class="flex flex-wrap gap-3">
-          <a href={SHOPIFY_APP_URL} target="_blank" rel="noopener" class="btn btn-primary">Install on Shopify</a>
+          <a href={shopifyInstallUrl('home_install_callout')} target="_blank" rel="noopener" class="btn btn-primary">Install on Shopify</a>
           <a href="/features/" class="btn btn-secondary">Browse features <span aria-hidden="true">→</span></a>
         </div>
       </div>

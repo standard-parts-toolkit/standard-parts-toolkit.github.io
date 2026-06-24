@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DualCTA from '../components/DualCTA.astro';
 import HeroVisual from '../components/HeroVisual.astro';
-import { SHOPIFY_APP_URL } from '../consts';
+import { shopifyInstallUrl } from '../consts';
 
 const compareRows = [
   ['YMM Fitment Search',                      '✓',    '✓'],
@@ -86,7 +86,7 @@ const faqs = [
           ))}
         </ul>
         <div class="mt-7">
-          <a href={SHOPIFY_APP_URL} target="_blank" rel="noopener" class="btn btn-secondary w-full">Install on Shopify (free)</a>
+          <a href={shopifyInstallUrl('pricing_free')} target="_blank" rel="noopener" class="btn btn-secondary w-full">Install on Shopify (free)</a>
         </div>
       </article>
 
@@ -119,7 +119,7 @@ const faqs = [
           ))}
         </ul>
         <div class="mt-7">
-          <a href={SHOPIFY_APP_URL} target="_blank" rel="noopener" class="btn btn-primary w-full">Install on Shopify</a>
+          <a href={shopifyInstallUrl('pricing_pro')} target="_blank" rel="noopener" class="btn btn-primary w-full">Install on Shopify</a>
         </div>
       </article>
 
