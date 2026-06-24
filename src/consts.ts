@@ -11,7 +11,7 @@ export const SHOPIFY_APP_URL =
 export function shopifyInstallUrl(content: string): string {
   const url = new URL(SHOPIFY_APP_URL);
   url.searchParams.set('utm_source', 'standardpartstoolkit.com');
-  url.searchParams.set('utm_medium', 'website');
+  url.searchParams.set('utm_medium', 'referral');
   url.searchParams.set('utm_campaign', 'app_install');
   url.searchParams.set('utm_content', content);
   return url.toString();
