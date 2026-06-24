@@ -4,6 +4,7 @@ import DualCTA from '../components/DualCTA.astro';
 import JsonLd from '../components/JsonLd.astro';
 import LogoWall from '../components/LogoWall.astro';
 import HeroVisual from '../components/HeroVisual.astro';
+import { SHOPIFY_APP_URL } from '../consts';
 
 const softwareApp = {
   '@context': 'https://schema.org',
@@ -71,46 +72,47 @@ const features = [
     <div class="grid items-center gap-10 lg:grid-cols-12">
       <div class="lg:col-span-7">
         <p class="text-xs font-semibold uppercase tracking-[0.18em]" style="color: var(--action)">
-          Built for automotive parts on Shopify
+          Managed commerce for automotive parts
         </p>
 
         <h1
           class="mt-3 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl"
           style="color: var(--text)"
         >
-        Zero-Touch Fitment Search / Catalog Management on Shopify.
+          Done-for-you ecommerce for parts manufacturers.
         </h1>
 
         <p class="lede mt-5 max-w-2xl">
-          <strong>SPT</strong> — Standard Parts Toolkit — gives your Shopify store the fitment search,
-          catalog sync, PDP enrichment, in-cart fitment, and inventory management it needs to sell auto parts the way buyers
-          actually shop for them. Built for parts manufacturers selling direct-to-consumer and for automotive retailers alike to reduce
-          fitment and administration issues so you can sell more parts.
+          <strong>SPT</strong> — Standard Parts Toolkit — is the commerce partner for automotive parts
+          manufacturers going direct. We run the whole stack on top of Shopify — data and search, inventory,
+          sales tax, ERP, fulfillment, marketing, and support — across B2B and DTC, so you can sell direct
+          without building a commerce team.
         </p>
 
-        <div class="mt-8">
-          <DualCTA variant="inline" />
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="/demo/" class="btn btn-primary">Book a Demo</a>
+          <a href="/managed-commerce/" class="btn btn-secondary">Explore Managed Commerce <span aria-hidden="true">→</span></a>
         </div>
 
-        <!-- Compatibility badges -->
+        <!-- Positioning badges -->
         <ul class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm" style="color: var(--text-muted)">
           <li class="inline-flex items-center gap-2">
             <span class="inline-block h-2 w-2 rounded-full" style="background: var(--primary)"></span>
-            <strong style="color: var(--text)">Shopify Online Store 2.0</strong> compatible
+            <strong style="color: var(--text)">Built for manufacturers</strong>
           </li>
           <li class="inline-flex items-center gap-2">
             <span class="inline-block h-2 w-2 rounded-full" style="background: var(--primary)"></span>
-            <strong style="color: var(--text)">No custom dev work</strong> required
+            <strong style="color: var(--text)">One partner</strong>, whole stack
           </li>
           <li class="inline-flex items-center gap-2">
             <span class="inline-block h-2 w-2 rounded-full" style="background: var(--primary)"></span>
-            <strong style="color: var(--text)">One click install</strong>
+            <strong style="color: var(--text)">B2B + DTC</strong>
           </li>
         </ul>
       </div>
 
       <div class="lg:col-span-5">
-        <HeroVisual />
+        <HeroVisual variant="shopify" badge="One stack on Shopify" />
       </div>
     </div>
   </section>
@@ -125,12 +127,38 @@ const features = [
     </div>
   </section>
 
-  <!-- ============ SIX-FEATURE GRID ============ -->
+  <!-- ============ ALREADY HAVE A SITE / INSTALL APP ============ -->
   <section class="section">
+    <div
+      class="overflow-hidden rounded-3xl border p-8 sm:p-12"
+      style="border-color: color-mix(in srgb, var(--action) 25%, transparent); background: var(--action-soft)"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <span class="tag tag-action">Already on Shopify?</span>
+          <h2 class="mt-3 text-2xl font-bold sm:text-3xl" style="color: var(--text)">
+            Already have a site? SPT installs on your existing store.
+          </h2>
+          <p class="mt-3" style="color: var(--text-muted)">
+            Don't need the full build? The SPT app is available for installation on any existing Shopify store —
+            add fitment search, catalog sync, PDP enrichment, and inventory management without re-platforming.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href={SHOPIFY_APP_URL} target="_blank" rel="noopener" class="btn btn-primary">Install on Shopify</a>
+          <a href="/features/" class="btn btn-secondary">Browse features <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SIX-FEATURE GRID ============ -->
+  <section class="section pt-0">
     <div class="max-w-3xl">
       <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">One toolkit, six jobs done right.</h2>
       <p class="lede mt-3">
-        Every module is configurable on its own, and every module reads from the same source of truth.
+        Whether we run your store or you install the app yourself, the same six modules do the work — each
+        configurable on its own, all reading from the same source of truth.
       </p>
     </div>
 
@@ -265,30 +293,32 @@ const features = [
     </div>
   </section>
 
-  <!-- ============ MANUFACTURER VS RETAILER ============ -->
+  <!-- ============ TWO WAYS TO WORK WITH SPT ============ -->
   <section class="section">
-    <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Two audiences, one toolkit.</h2>
+    <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Two ways to work with SPT.</h2>
     <div class="mt-8 grid gap-6 lg:grid-cols-2">
-      <div class="card">
-        <span class="tag tag-primary">For parts manufacturers</span>
-        <p class="mt-4 text-base" style="color: var(--text)">
-          You already maintain a clean catalog in ACES/PIES. SPT gets that catalog onto your own direct-to-consumer
-          Shopify store, accurately, on the cadence you control, with orders exported back to the systems you
-          already run. Sell direct without a custom build and without rebuilding your data infrastructure.
+      <div class="card" style="border-color: color-mix(in srgb, var(--primary) 35%, transparent)">
+        <span class="tag tag-primary">Managed Commerce</span>
+        <h3 class="mt-4 text-lg font-bold" style="color: var(--text)">We run your direct channel for you.</h3>
+        <p class="mt-2 text-base" style="color: var(--text)">
+          For manufacturers going direct. We build or migrate your Shopify store and run the whole stack — data
+          and search, inventory, sales tax, ERP, fulfillment, marketing, and support — across B2B and DTC. One
+          partner, accountable for all of it.
         </p>
-        <a href="/features/catalog-sync/" class="mt-5 inline-flex items-center gap-1 text-sm font-semibold" style="color: var(--primary)">
-          See it for manufacturers <span aria-hidden="true">→</span>
+        <a href="/managed-commerce/" class="mt-5 inline-flex items-center gap-1 text-sm font-semibold" style="color: var(--primary)">
+          Explore Managed Commerce <span aria-hidden="true">→</span>
         </a>
       </div>
       <div class="card">
-        <span class="tag">For automotive retailers</span>
-        <p class="mt-4 text-base" style="color: var(--text)">
-          You sell parts. Your customers need to find the one that fits their vehicle. Plug in data from CSV, ShowMeTheParts, or
-          your suppliers ACES/PIES data, and your storefront ships with proper fitment search, fitment-aware product
-          pages, and price/inventory sync in days.
+        <span class="tag">Install the app</span>
+        <h3 class="mt-4 text-lg font-bold" style="color: var(--text)">Already on Shopify? Add SPT yourself.</h3>
+        <p class="mt-2 text-base" style="color: var(--text)">
+          For stores already live on Shopify. Plug in data from CSV, ShowMeTheParts, or ACES/PIES and the SPT app
+          adds fitment search, fitment-aware product pages, catalog sync, and price/inventory sync — installed on
+          your existing store, no re-platform.
         </p>
-        <a href="/features/ymm-search/" class="mt-5 inline-flex items-center gap-1 text-sm font-semibold" style="color: var(--primary)">
-          See it for retailers <span aria-hidden="true">→</span>
+        <a href="/features/" class="mt-5 inline-flex items-center gap-1 text-sm font-semibold" style="color: var(--primary)">
+          Browse the app's features <span aria-hidden="true">→</span>
         </a>
       </div>
     </div>

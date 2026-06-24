@@ -1,0 +1,344 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DualCTA from '../components/DualCTA.astro';
+import HeroVisual from '../components/HeroVisual.astro';
+import JsonLd from '../components/JsonLd.astro';
+
+const service = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'SPT Managed Commerce',
+  description:
+    'A holistic, composable commerce service for automotive parts manufacturers going direct. SPT runs the whole stack on top of Shopify — data and search, inventory, sales tax, ERP, fulfillment, marketing, and support — across B2B and DTC.',
+  serviceType: 'Managed ecommerce / commerce platform service',
+  areaServed: { '@type': 'Country', name: 'United States' },
+  audience: { '@type': 'Audience', audienceType: 'Automotive parts manufacturers' },
+  provider: {
+    '@type': 'Organization',
+    name: 'No Fixed Plans',
+    url: 'https://nofixedplans.xyz/',
+  },
+};
+
+// The composable stack — everything we run on top of Shopify, as one offering.
+const pillars = [
+  {
+    title: 'Platform',
+    body: 'Shopify Online Store 2.0 as the foundation, with B2B and DTC running from one catalog — so wholesale accounts and consumers buy from the same source of truth.',
+    href: '/why-shopify/',
+  },
+  {
+    title: 'Data & Search',
+    body: 'Your ACES/PIES, ShowMeTheParts, or CSV catalog becomes fast Year-Make-Model search, VIN lookup, and fitment-aware product pages. The data layer the rest of the stack reads from.',
+    href: '/features/ymm-search/',
+  },
+  {
+    title: 'Inventory & Pricing',
+    body: 'Price and inventory synced from FTP/SFTP or email on a schedule, with out-of-stock products auto-hidden so the storefront always reflects what you can actually ship.',
+    href: '/features/price-inventory-sync/',
+  },
+  {
+    title: 'Sales Tax',
+    body: 'We can act as Merchant of Record — collecting, remitting, and reporting US sales tax on your behalf, so going direct doesn’t add a compliance burden to your business.',
+    href: '/merchant-of-record/',
+  },
+  {
+    title: 'ERP Integration',
+    body: 'Catalog, pricing, and orders flow between Shopify and the ERP you already run, so direct sales live in the same systems as the rest of your operation.',
+    href: '/features/order-export/',
+  },
+  {
+    title: 'Fulfillment',
+    body: 'Orders routed to your warehouse, 3PL, or distributors by brand or SKU pattern — with the shopper’s selected vehicle traveling along so the right part ships the first time.',
+    href: '/features/in-cart-fitment/',
+  },
+  {
+    title: 'Marketing Optimized',
+    body: 'SEO-preserving migrations, fitment-rich product content, and merchandising built for how parts buyers search — so the store is set up to earn traffic, not just host it.',
+    href: '/features/pdp-enrichment/',
+  },
+  {
+    title: 'Support',
+    body: 'A managed partner after launch: we monitor syncs, maintain your data feeds, tune search, and roll out new capabilities — so your team doesn’t have to staff a commerce function.',
+    href: '/contact/',
+  },
+];
+
+// How an engagement runs — setup and migration are the on-ramp, then we run it.
+const engagement = [
+  {
+    title: 'Set up',
+    body: 'Stand up a new Shopify store end to end — theme, navigation, collections, B2B, and storefront configuration built around how parts buyers shop.',
+  },
+  {
+    title: 'Migrate',
+    body: 'Move an existing store off BigCommerce, Magento, WooCommerce, or custom — products, customers, orders, and URLs, with redirects so SEO and history carry over.',
+  },
+  {
+    title: 'Integrate',
+    body: 'Wire in your data source, inventory and price sync, ERP, fulfillment routing, and sales tax — so the store launches with the whole stack already running.',
+  },
+  {
+    title: 'Run & support',
+    body: 'We operate it with you — monitoring, maintenance, tuning, and new features — as an ongoing managed partnership, not a one-time handoff.',
+  },
+];
+
+// Why sell direct when you already move volume on eBay / marketplaces.
+const directReasons = [
+  {
+    title: 'Run both channels',
+    body: 'Direct doesn’t replace eBay or Amazon — it runs alongside them. Keep the marketplace reach, add a store you control, and route orders from every channel to the same fulfillment.',
+  },
+  {
+    title: 'Lower fees, more margin',
+    body: 'Marketplace final-value fees often take 10–15% of every sale. Direct, you pay payment processing — typically around 3%. On the same order, that gap is margin you keep.',
+  },
+  {
+    title: 'Own the customer',
+    body: 'On a marketplace, the buyer belongs to the marketplace. Direct, you own the email, the order history, and the data — so you can market, cross-sell, and earn the repeat purchase yourself.',
+  },
+  {
+    title: 'Your brand, your experience',
+    body: 'Fitment search, enriched product pages, and B2B pricing for trade accounts — a buying experience a marketplace listing can’t offer, on a storefront that looks like you, not the marketplace.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'How is this different from the SPT Shopify app?',
+    a: 'The app is one piece — fitment data and search. Managed Commerce is the whole offering: we build or migrate your store and run the full stack on top of Shopify for you (data, inventory, sales tax, ERP, fulfillment, marketing, and support). SPT becomes your commerce partner, not just an app you install.',
+  },
+  {
+    q: 'Who is this built for?',
+    a: 'Automotive parts manufacturers going direct-to-consumer and wholesale who want to sell online without building and staffing an internal commerce team. We handle the platform, data, integrations, and ongoing operation.',
+  },
+  {
+    q: 'We already sell on eBay and Amazon. Why go direct?',
+    a: 'Direct runs alongside your marketplaces, not instead of them. Marketplace fees often take 10–15% of each sale and the customer stays theirs — direct, you pay roughly 3% in processing and own the email, data, and repeat purchase. Orders from every channel can still route to the same fulfillment, and we can act as your Merchant of Record so the tax side stays simple.',
+  },
+  {
+    q: 'Do you support B2B as well as DTC?',
+    a: 'Yes — that is central to the offering. Shopify B2B runs alongside your DTC storefront from the same catalog: company accounts, customer-specific price lists, and net-terms ordering for your wholesale and distributor relationships.',
+  },
+  {
+    q: 'Can you integrate with our ERP and fulfillment?',
+    a: 'Yes. Catalog, pricing, and orders sync between Shopify and your ERP, and orders route to your warehouse, 3PL, or distributors in the format each destination expects.',
+  },
+  {
+    q: 'It’s composable — can we start with part of it?',
+    a: 'Yes. The stack is modular. Many manufacturers start with a build or migration plus data and search, then layer in sales tax, ERP, fulfillment, and marketing over time. You are never locked into all of it at once.',
+  },
+  {
+    q: 'How is it priced?',
+    a: 'Setup and migration are scoped per project; running the stack is a recurring managed engagement sized to your catalog and the pieces you turn on. Book a demo and we’ll learn your business, then propose terms.',
+  },
+];
+---
+
+<BaseLayout
+  title="Managed Commerce — SPT"
+  description="A holistic, composable commerce service for automotive parts manufacturers going direct. SPT runs the whole stack on top of Shopify — data and search, inventory, sales tax, ERP, fulfillment, marketing, and support — across B2B and DTC."
+>
+  <JsonLd slot="head" data={service} />
+
+  <!-- ============ HERO ============ -->
+  <section class="section pt-12 sm:pt-20">
+    <div class="grid items-center gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em]" style="color: var(--action)">
+          Managed Commerce
+        </p>
+        <h1 class="mt-3 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl" style="color: var(--text)">
+          Managed commerce for parts manufacturers going direct.
+        </h1>
+        <p class="lede mt-5 max-w-2xl">
+          SPT is your commerce partner, not just an app. We run the whole stack on top of Shopify —
+          data and search, inventory, sales tax, ERP, fulfillment, marketing, and support — so your team can
+          sell direct without building a commerce department. B2B and DTC, from one catalog.
+        </p>
+        <div class="mt-8">
+          <a href="/demo/" class="btn btn-primary">Book a Demo</a>
+        </div>
+
+        <!-- Positioning badges -->
+        <ul class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm" style="color: var(--text-muted)">
+          <li class="inline-flex items-center gap-2">
+            <span class="inline-block h-2 w-2 rounded-full" style="background: var(--primary)"></span>
+            <strong style="color: var(--text)">Built for manufacturers</strong>
+          </li>
+          <li class="inline-flex items-center gap-2">
+            <span class="inline-block h-2 w-2 rounded-full" style="background: var(--primary)"></span>
+            <strong style="color: var(--text)">One partner</strong>, whole stack
+          </li>
+          <li class="inline-flex items-center gap-2">
+            <span class="inline-block h-2 w-2 rounded-full" style="background: var(--primary)"></span>
+            <strong style="color: var(--text)">B2B + DTC</strong>
+          </li>
+        </ul>
+      </div>
+      <div class="lg:col-span-5">
+        <HeroVisual variant="shopify" badge="One stack on Shopify" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MORE THAN AN APP ============ -->
+  <section style="background: var(--surface-2)">
+    <div class="section">
+      <div class="max-w-3xl">
+        <span class="tag tag-spark">A partner, not an app</span>
+        <h2 class="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">An app is a feature. You need the whole thing run for you.</h2>
+        <p class="lede mt-4">
+          Selling direct means assembling a storefront, a fitment data layer, inventory and pricing, sales tax,
+          ERP and fulfillment plumbing, marketing, and B2B — then keeping all of it running. That’s a commerce team.
+          Managed Commerce is that team, delivered as one composable service on top of Shopify. Turn on what you
+          need now; add the rest as you grow.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ THE STACK (PILLARS) ============ -->
+  <section class="section">
+    <div class="max-w-3xl">
+      <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">One composable stack, run for you.</h2>
+      <p class="lede mt-3">
+        Eight capabilities that usually mean eight vendors, integrations, and dev projects — delivered as one
+        offering, all reading from the same source of truth.
+      </p>
+    </div>
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {pillars.map((p, i) => (
+        <a href={p.href} class="card focus-ring group block transition-shadow hover:shadow-lg">
+          <div class="font-display text-3xl font-extrabold tracking-tight" style="color: var(--primary)">{String(i + 1).padStart(2, '0')}</div>
+          <h3 class="mt-3 text-lg font-bold" style="color: var(--text)">{p.title}</h3>
+          <p class="mt-2 text-sm" style="color: var(--text-muted)">{p.body}</p>
+          <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold transition-colors group-hover:gap-2" style="color: var(--primary)">
+            Learn more <span aria-hidden="true">→</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- ============ BUILT FOR MANUFACTURERS ============ -->
+  <section class="section pt-0">
+    <div
+      class="overflow-hidden rounded-3xl border p-8 sm:p-12"
+      style="border-color: color-mix(in srgb, var(--primary) 25%, transparent); background: var(--primary-soft)"
+    >
+      <div class="grid items-center gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <span class="tag tag-primary">Built for manufacturers</span>
+          <h2 class="mt-3 text-2xl font-bold sm:text-3xl" style="color: var(--text)">
+            Sell direct without becoming a software company.
+          </h2>
+          <p class="mt-3" style="color: var(--text-muted)">
+            You already maintain a clean catalog and ship parts at scale. What you don’t want is to stand up and
+            staff an ecommerce operation to go direct. We bring the platform, the data, the integrations, and the
+            people — so you keep doing what you do, and the direct channel just works. B2B and DTC, from the catalog
+            you already own.
+          </p>
+        </div>
+        <div class="lg:col-span-5">
+          <ul class="space-y-3 text-sm" style="color: var(--text)">
+            {[
+              'One partner accountable for the whole stack',
+              'B2B accounts, price lists, and net terms alongside DTC',
+              'Your ERP and fulfillment stay the systems of record',
+              'Start composable — add capabilities as you grow',
+            ].map((point) => (
+              <li class="flex gap-3">
+                <span class="mt-1.5 inline-block h-2 w-2 flex-none rounded-full" style="background: var(--primary)"></span>
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY DIRECT VS MARKETPLACE ============ -->
+  <section class="section pt-0">
+    <div class="max-w-3xl">
+      <span class="tag tag-action">Already selling on eBay?</span>
+      <h2 class="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">Add direct — don’t replace your marketplaces.</h2>
+      <p class="lede mt-3">
+        eBay and Amazon are great for reach. They’re also expensive, and the customer they bring is theirs, not
+        yours. A direct channel doesn’t mean walking away from that volume — it means keeping more of every sale and
+        finally owning the relationship behind it.
+      </p>
+    </div>
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {directReasons.map((r) => (
+        <div class="card">
+          <h3 class="text-lg font-bold" style="color: var(--text)">{r.title}</h3>
+          <p class="mt-2 text-sm" style="color: var(--text-muted)">{r.body}</p>
+        </div>
+      ))}
+    </div>
+    <p class="mt-6 max-w-3xl text-sm" style="color: var(--text-subtle)">
+      Worried the tax side gets harder off-marketplace? It doesn’t have to — we can act as your
+      <a href="/merchant-of-record/" class="font-semibold" style="color: var(--primary)">Merchant of Record</a>,
+      collecting and remitting US sales tax on your behalf.
+    </p>
+  </section>
+
+  <!-- ============ ENGAGEMENT MODEL ============ -->
+  <section style="background: var(--surface-2)">
+    <div class="section">
+      <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">How we work with you.</h2>
+      <p class="lede mt-3 max-w-3xl">
+        Setup and migration get you live; the partnership keeps you running. The same team carries through from
+        build to ongoing operation.
+      </p>
+      <ol class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {engagement.map((p, i) => (
+          <li class="card">
+            <div
+              class="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold"
+              style="background: var(--primary); color: var(--primary-fg)"
+            >{i + 1}</div>
+            <div class="text-base font-semibold" style="color: var(--text)">{p.title}</div>
+            <p class="mt-2 text-sm" style="color: var(--text-muted)">{p.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ BUILT ON ============ -->
+  <section class="section">
+    <h3 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-subtle)">Built on</h3>
+    <div class="mt-4 grid gap-5 sm:grid-cols-3">
+      {['Shopify', 'Shopify B2B', 'SPT'].map((p) => (
+        <div class="card text-center">
+          <span class="font-display text-lg font-bold" style="color: var(--text)">{p}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section style="background: var(--surface-2)">
+    <div class="section">
+      <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Frequently asked questions</h2>
+      <dl class="mt-8 grid gap-4 sm:grid-cols-2">
+        {faqs.map((f) => (
+          <div class="card">
+            <dt class="text-base font-semibold" style="color: var(--text)">{f.q}</dt>
+            <dd class="mt-2 text-sm" style="color: var(--text-muted)">{f.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <DualCTA
+    headline="Let’s run your direct channel for you."
+    subhead="Tell us about your catalog, your ERP, and whether you’re launching new or migrating. We’ll scope the build, show you the stack, and propose a managed partnership — including B2B and DTC."
+    showDemoLink={true}
+  />
+</BaseLayout>
