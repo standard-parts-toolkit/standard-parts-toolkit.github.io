@@ -1,12 +1,13 @@
 ---
 import Logo from './Logo.astro';
+import { memberships } from '../memberships';
 const year = new Date().getFullYear();
 ---
 
 <footer class="border-t" style="border-color: var(--border); background: var(--surface)">
   <div class="mx-auto max-w-7xl px-6 py-16 sm:px-8">
 
-    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-6">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-7">
       <div class="lg:col-span-2">
         <Logo variant="full" />
         <p class="mt-4 max-w-sm text-sm" style="color: var(--text-muted)">
@@ -76,6 +77,19 @@ const year = new Date().getFullYear();
           <li><a href="/contact/"   style="color: var(--text-muted)" class="hover:underline">Contact</a></li>
         </ul>
       </nav>
+
+      {memberships.length > 0 && (
+        <nav aria-label="Memberships">
+          <h3 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-subtle)">Memberships</h3>
+          <ul class="mt-4 space-y-2 text-sm">
+            {memberships.map((m) => (
+              <li>
+                <a href={m.href} target="_blank" rel="noopener" style="color: var(--text-muted)" class="hover:underline">{m.name} ↗</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </div>
 
     <div class="mt-12 flex flex-col gap-3 border-t pt-6 text-sm sm:flex-row sm:items-center sm:justify-between" style="border-color: var(--border); color: var(--text-subtle)">
