@@ -1,0 +1,700 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DualCTA from '../components/DualCTA.astro';
+import HeroVisual from '../components/HeroVisual.astro';
+import JsonLd from '../components/JsonLd.astro';
+
+const service = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'SPT AI Search Optimization',
+  description:
+    'AI search optimization for automotive parts stores on Shopify. SPT audits and fixes technical SEO, structured data, content, performance, answer-engine visibility, and agentic-commerce readiness (UCP, WebMCP, and the OpenAI product feed), so AI assistants and shopping agents can find, trust, and recommend your parts by fitment.',
+  serviceType: 'AI search optimization / SEO / answer engine optimization',
+  areaServed: { '@type': 'Country', name: 'United States' },
+  audience: { '@type': 'Audience', audienceType: 'Automotive parts manufacturers and retailers' },
+  provider: {
+    '@type': 'Organization',
+    name: 'No Fixed Plans',
+    url: 'https://nofixedplans.xyz/',
+  },
+};
+
+// The questions parts buyers now ask an AI assistant before they ever see a search results page.
+const prompts = [
+  'What front brake pads fit a 2019 F-150 with the 3.5L EcoBoost?',
+  'Is there an aftermarket replacement for OEM part 68191349AC?',
+  'Best CARB-legal cold air intake for a 2020 Tacoma?',
+  'Which lift kit works with stock wheels on a 2022 Wrangler JL?',
+];
+
+// Why auto parts is harder for AI search than most catalogs.
+const partsProblems = [
+  {
+    title: 'Fitment is the answer',
+    body: 'A parts question is a compatibility question. If year, make, model, engine, and qualifiers such as drive type or submodel live only in a JavaScript widget, AI engines can’t read them, so they can’t recommend your part.',
+  },
+  {
+    title: 'Part numbers carry the query',
+    body: 'Shoppers search by OEM number, supersession, and interchange. Without MPN, GTIN, and cross-reference numbers as structured attributes, you lose the queries where buyers know exactly what they need.',
+  },
+  {
+    title: 'YMM pages create crawl traps',
+    body: 'Every vehicle filter combination can become a URL. Without a plan, crawlers burn budget on millions of thin filter pages while your real vehicle landing pages go unindexed.',
+  },
+  {
+    title: 'Compliance builds trust',
+    body: 'CARB EO numbers, Prop 65, DOT/SAE/FMVSS ratings, and off-road-only status are signals AI engines and shopping agents weigh. If they’re missing or appear only in images, the engine can’t vouch for the part.',
+  },
+];
+
+// The audit checklist: the same six graded areas as our SEO/AEO audit, tailored to parts catalogs.
+const checklist = [
+  {
+    key: 'Technical SEO',
+    summary: 'Can search engines and AI crawlers reach, index, and understand every part and vehicle page?',
+    items: [
+      'Self-referencing canonicals on products, variants, and collections. The .myshopify.com domain is noindexed.',
+      'YMM filter, sort, and facet URLs are kept out of the index with robots rules and canonicals.',
+      'Crawlable vehicle landing pages (e.g., Brake Pads → 2019 Ford F-150) for the vehicles that drive demand.',
+      'One text H1 per page. No logo-only H1, and no second H1 from filter UI.',
+      'Titles and meta descriptions lead with part type, brand, part number, and vehicle, within length limits.',
+      'Duplicate products (kits, multi-brand listings, superseded numbers) are consolidated or canonicalized.',
+      'Discontinued and superseded parts redirect to their replacements, so ranking signals carry over.',
+      'Sitemaps and robots directives agree. Markets and hreflang are set for US and Canada.',
+    ],
+  },
+  {
+    key: 'Structured data (JSON-LD)',
+    summary: 'Is every part described once, completely, and connected to your brand?',
+    items: [
+      'One Product or ProductGroup per URL with an absolute @id. No duplicate entities from apps.',
+      'brand, sku, mpn, and gtin on every variant, with OEM and interchange numbers as typed properties.',
+      'Fitment expressed with isAccessoryOrSparePartFor → Vehicle (year, make, model, engine) for top applications.',
+      'Offers with price, availability, warranty, hasMerchantReturnPolicy, and shippingDetails. Core charges are disclosed.',
+      'AggregateRating and individual Review items, attributed to the vehicle where available.',
+      'Full BreadcrumbList: Home → Category → Subcategory → Part.',
+      'One Organization node referenced everywhere as brand, manufacturer, publisher, and seller.',
+      'FAQPage on FAQ content. HowTo or TechArticle on install guides.',
+    ],
+  },
+  {
+    key: 'Content & E-E-A-T',
+    summary: 'Does the store prove expertise in a way an engine can cite?',
+    items: [
+      'Install guides that list tools, torque specs, time, and difficulty, and link to the parts they cover.',
+      'Authors and technicians shown with credentials (e.g., ASE certification) as Person entities.',
+      'CARB EO numbers, Prop 65 warnings, DOT/SAE/FMVSS ratings, and off-road-only status in text and data, not only in images.',
+      'Fitment notes and qualifiers ("w/o sport suspension", "4WD only") in readable text.',
+      'Warranty terms, country of origin, and manufacturer vs. reseller status stated on every PDP.',
+      'Category copy that answers buyer questions, not boilerplate.',
+      'Alt text that names the part, the angle, and the application.',
+    ],
+  },
+  {
+    key: 'Performance (Core Web Vitals)',
+    summary: 'Is the store fast enough to rank, and readable without JavaScript?',
+    items: [
+      'Field LCP, INP, and CLS on mobile PDPs and YMM collections.',
+      'Fitment, price, and availability rendered server-side, because most AI fetchers don’t run JavaScript.',
+      'App and script audit covering fitment widgets, reviews, chat, and pixels: render-blocking, duplicate, and site-wide scripts.',
+      'HTML weight, inline CSS and JS, and image weight for large catalog pages.',
+      'Third-party host count and a performance budget for new apps.',
+    ],
+  },
+  {
+    key: 'AEO / GEO',
+    summary: 'Will answer engines find you, trust you, and cite you?',
+    items: [
+      'An explicit AI-crawler policy for every engine’s bots, including ChatGPT’s, Claude’s, Perplexity’s, and Google-Extended, with training, search indexing, and user-requested fetches set separately.',
+      'Bot protection and rate limits checked against crawler logs, so they don’t block answer engines.',
+      'llms.txt, agents.md, and a brand knowledge page covering product lines, part-number formats, fitment coverage, warranty, and where to buy.',
+      'Specs as typed attributes (dimensions, material, compound, thread pitch, OE equivalence) instead of HTML blobs.',
+      'Answer-shaped content: "Does this fit my…" questions answered on the page.',
+      'Part data consistent off-site, across distributors, marketplaces, and dealer listings.',
+      'A tracked prompt set, with citation share measured across ChatGPT, Perplexity, Google AI Overviews and AI Mode, Claude, and Copilot.',
+    ],
+  },
+  {
+    key: 'Agentic commerce',
+    summary: 'Can an AI agent confirm fit, quote correctly, and buy?',
+    items: [
+      'UCP, WebMCP, and the OpenAI product feed checked in detail. See the readiness matrix below.',
+      'Price parity: MAP, B2B price lists, and theme-side discounts match what an agent sees.',
+      'Fitment available to agents before add-to-cart, not just after.',
+      'Freight, oversize, hazmat, and core-charge rules expressed so agents can quote them.',
+    ],
+  },
+];
+
+// Agentic-commerce readiness checks, per protocol.
+const agentic = [
+  {
+    title: 'UCP (Universal Commerce Protocol)',
+    body: 'Shopify publishes a UCP profile for the store, served over MCP, the protocol agents such as Claude use to connect to tools. We check whether the data and prices an agent sees match what a shopper sees.',
+    items: [
+      'A discovery profile at /.well-known/ucp with catalog, cart, checkout, and order capabilities',
+      'GTIN, MPN, and SKU per variant, with typed attributes mapped to Shopify’s standard taxonomy',
+      'Price parity across MAP, B2B catalogs, and theme- or app-side discounts',
+      'Superseded, duplicate, and kit products that could surface as the wrong catalog entry',
+      'Shipping profiles complete for freight, oversize, and hazmat, so agents get accurate quotes',
+      'Variants that can’t complete through UCP, such as special-order, dealer-only, or call-for-price items',
+    ],
+  },
+  {
+    title: 'WebMCP (browser agents)',
+    body: 'Pages can expose structured tools to in-browser AI agents such as Claude in Chrome. Shopify registers storefront tools automatically. The vehicle selector is where your store adds the most.',
+    items: [
+      'Platform storefront tools present: search, product, cart, and checkout',
+      'The theme’s cart drawer refreshes when an agent changes the cart',
+      'Vehicle selector and VIN lookup exposed as a tool (e.g., find_parts_for_vehicle)',
+      'Labeled, named form inputs, which helps accessibility now and declarative tools later',
+      'No auto-submit on consent forms (newsletter, SMS)',
+    ],
+  },
+  {
+    title: 'OpenAI product feed',
+    body: 'ChatGPT shopping uses a merchant-submitted feed that is separate from UCP. We confirm whether one is in place and map your catalog to the spec.',
+    items: [
+      'Feed submitted, and the channel known (Shopify integration, a feed app, or none)',
+      'Required fields, plus gtin and mpn, populated from your catalog',
+      'Variant grouping, so kits and duplicates don’t appear as separate items',
+      'Availability that covers backorder, special-order, and drop-ship lead times',
+      'Sale prices kept fresh by your price and inventory sync',
+      'Return, shipping, and warranty terms as structured values',
+      'Restricted items (emissions-modifying, off-road-only, hazmat) checked against each surface’s policies',
+    ],
+  },
+];
+
+// Every AI engine, by name: which bots we configure and how each one reaches your catalog.
+const engines = [
+  {
+    name: 'ChatGPT',
+    bots: ['GPTBot (training)', 'OAI-SearchBot (search)', 'ChatGPT-User (user fetches)'],
+    reach: 'Cites pages from its own search index. Shopping results come from the merchant-submitted OpenAI product feed.',
+  },
+  {
+    name: 'Claude',
+    bots: ['ClaudeBot (training)', 'Claude-SearchBot (search)', 'Claude-User (user fetches)'],
+    reach: 'Searches and fetches your pages to answer and cite. As an agent, it connects to tools over MCP, which is how Shopify serves UCP, and works in the browser through Claude in Chrome, where WebMCP tools apply.',
+  },
+  {
+    name: 'Perplexity',
+    bots: ['PerplexityBot (search)', 'Perplexity-User (user fetches)'],
+    reach: 'Cites from its own index and from live fetches. Its answers rely heavily on readable specs and fitment text.',
+  },
+  {
+    name: 'Google AI Overviews & AI Mode',
+    bots: ['Googlebot (search)', 'Google-Extended (Gemini training control)'],
+    reach: 'Built on Google’s search index, plus Merchant Center product data for shopping results.',
+  },
+  {
+    name: 'Microsoft Copilot',
+    bots: ['Bingbot (search)'],
+    reach: 'Built on Bing’s index, plus Microsoft Merchant Center product data.',
+  },
+];
+
+// JSON-LD coverage map: what we check and what we ship per content area of a parts store.
+const coverage = [
+  { area: 'Site-wide / home', ship: 'WebSite + Organization (logo, sameAs, founding, brands) connected by @id', source: 'Theme settings or brand metaobject' },
+  { area: 'Product (part)', ship: 'One ProductGroup with hasVariant, gtin, mpn, OEM/interchange, Vehicle fitment, offer policies, warranty, reviews', source: 'Products, variants, SPT fitment data' },
+  { area: 'Category collection', ship: 'CollectionPage + ItemList + BreadcrumbList, FAQPage for top categories', source: 'Collections, section blocks' },
+  { area: 'Vehicle landing page', ship: 'CollectionPage about a Vehicle, ItemList of fitting parts, BreadcrumbList', source: 'SPT YMM data' },
+  { area: 'Brand page', ship: 'Brand entity linked from every product’s brand property', source: 'Vendor / brand metaobject' },
+  { area: 'Install guides & blog', ship: 'HowTo or TechArticle with tools, steps, and torque specs; author as Person; about → Product', source: 'Articles, author metaobject' },
+  { area: 'FAQ & fitment help', ship: 'FAQPage, one merged block per page', source: 'Pages, section blocks' },
+  { area: 'Warranty, returns, shipping', ship: 'MerchantReturnPolicy, OfferShippingDetails, WarrantyPromise', source: 'Shopify policies, shipping settings' },
+  { area: 'Where to buy / dealers', ship: 'LocalBusiness or AutoPartsStore per dealer location', source: 'Dealer locator data' },
+  { area: 'About', ship: 'AboutPage → Organization', source: 'Template' },
+];
+
+const productExample = `{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": "https://yourstore.com/products/ceramic-front-brake-pads#product",
+  "name": "Ceramic Front Brake Pad Set",
+  "brand": { "@id": "https://yourstore.com/#organization" },
+  "sku": "BP-1478", "mpn": "BP-1478", "gtin12": "000000000000",
+  "additionalProperty": [
+    { "@type": "PropertyValue", "name": "OE Interchange", "value": "BRF1478" },
+    { "@type": "PropertyValue", "name": "Friction Material", "value": "Ceramic" },
+    { "@type": "PropertyValue", "name": "Position", "value": "Front" }
+  ],
+  "isAccessoryOrSparePartFor": [{
+    "@type": "Car",
+    "manufacturer": "Ford", "model": "F-150", "vehicleModelDate": "2019",
+    "vehicleEngine": { "@type": "EngineSpecification", "name": "3.5L V6 EcoBoost" }
+  }],
+  "offers": {
+    "@type": "Offer", "price": "64.99", "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "warranty": { "@type": "WarrantyPromise", "durationOfWarranty":
+                  { "@type": "QuantitativeValue", "value": 3, "unitCode": "ANN" } },
+    "hasMerchantReturnPolicy": { "@id": "https://yourstore.com/#returns" },
+    "shippingDetails": { "@id": "https://yourstore.com/#shipping-us" }
+  }
+}`;
+
+// What the audit hands back: same structure as a full SEO/AEO readiness audit.
+const deliverables = [
+  { title: 'Graded scorecard', body: 'Letter grades across the six areas, each with a one-line reason, so leadership sees where you stand at a glance.' },
+  { title: 'Findings by severity', body: 'Critical, high, medium, and low findings, each with evidence (URL, template, file, and line) and a specific fix.' },
+  { title: 'JSON-LD coverage map', body: 'Every content area rated none, partial, good, or unverified, with a P1–P4 expansion plan and the data source for each type.' },
+  { title: 'Agentic readiness matrix', body: 'UCP, WebMCP, and the OpenAI product feed, checked factor by factor against your catalog and theme.' },
+  { title: 'Prioritized roadmap', body: 'Numbered actions ranked by impact and effort (XS–L). Anything urgent, including security issues found along the way, comes first.' },
+  { title: 'Starter code & open questions', body: 'Schema snippets for your theme, and the questions your team needs to answer on crawler policy, price parity, and channel eligibility.' },
+];
+
+const sampleScores = [
+  { k: 'Technical SEO', v: 'C+', n: 'Canonicals solid. YMM filter URLs indexed, duplicate kit listings.' },
+  { k: 'Structured data', v: 'C', n: 'Product schema from two apps. No MPN, no fitment, no return policy.' },
+  { k: 'Content / E-E-A-T', v: 'B', n: 'Strong install guides. Authors and CARB EO numbers not expressed as data.' },
+  { k: 'Performance', v: 'C−', n: 'Fitment widget renders client-side only. 18 third-party hosts.' },
+  { k: 'AEO / GEO', v: 'C', n: 'No crawler policy. Specs in HTML blobs. No prompt tracking.' },
+  { k: 'Agentic commerce', v: 'B−', n: 'UCP live. B2B price parity risk. No product feed.' },
+];
+
+// How an engagement runs.
+const engagement = [
+  {
+    title: 'Audit',
+    body: 'A fixed-scope review of your theme code and live store: technical SEO, structured data, content, performance, AEO, and agentic commerce. Delivered as a graded report with a prioritized roadmap.',
+  },
+  {
+    title: 'Fix',
+    body: 'We implement the roadmap: a theme-owned schema library, crawler policy, llms.txt and a brand knowledge page, YMM landing pages, cart sync for agents, and the H1, meta, and duplicate cleanups.',
+  },
+  {
+    title: 'Feed',
+    body: 'We connect your catalog to the agent channels: UCP data quality, the OpenAI product feed, and Merchant Center, with fitment, part numbers, and policies mapped and kept fresh by your P&I sync.',
+  },
+  {
+    title: 'Track & protect',
+    body: 'A monthly retainer: prompt and citation tracking across AI engines, a structured-data regression check, feed health, and new surfaces as they launch.',
+  },
+];
+
+const tiers = [
+  {
+    name: 'AI Search Audit',
+    kind: 'One-time',
+    body: 'The full six-area audit and roadmap. A good fit if you have a dev team or agency ready to act on it.',
+    points: ['Graded scorecard and findings', 'JSON-LD coverage map', 'UCP, WebMCP, and OpenAI feed readiness', 'Roadmap, starter code, and readout call'],
+    highlight: false,
+  },
+  {
+    name: 'Audit + Implementation',
+    kind: 'Project',
+    body: 'We run the audit, then ship the fixes in your theme and catalog. A good fit for most parts brands.',
+    points: ['Everything in the audit', 'Schema library and fitment markup', 'Crawler policy, llms.txt, and knowledge page', 'Product feed and agent cart sync'],
+    highlight: true,
+  },
+  {
+    name: 'AI Visibility Program',
+    kind: 'Monthly',
+    body: 'Ongoing tracking and upkeep as AI engines, protocols, and your catalog change.',
+    points: ['Prompt and citation tracking', 'Schema regression checks', 'Feed health and price parity', 'Quarterly re-grade'],
+    highlight: false,
+  },
+];
+
+const faqs = [
+  {
+    q: 'What is AI search optimization?',
+    a: 'It is SEO extended to the places parts buyers now ask: ChatGPT, Perplexity, Google AI Overviews and AI Mode, Claude, and Copilot. It is also sometimes called AEO (answer engine optimization) or GEO (generative engine optimization). It covers whether those engines can crawl your store, understand your parts and fitment as structured data, trust you enough to cite you, and, for shopping agents, buy from you at the right price.',
+  },
+  {
+    q: 'How is this different from traditional SEO?',
+    a: 'Traditional SEO still matters, and it is part of the audit. AI engines add new requirements: content that is readable without JavaScript, typed attributes instead of HTML blobs, an explicit crawler policy, a brand knowledge source, and agent-readable commerce through UCP, WebMCP, and product feeds. For parts, the biggest gap is fitment. If AI engines can’t read it, they can’t recommend the part.',
+  },
+  {
+    q: 'What does the audit check?',
+    a: 'Six graded areas: technical SEO, structured data (JSON-LD), content and E-E-A-T, performance, AEO/GEO, and agentic commerce. Agentic commerce covers UCP, WebMCP, and the OpenAI product feed. You get findings by severity with evidence and fixes, a JSON-LD coverage map, a prioritized roadmap, starter code, and a list of open questions.',
+  },
+  {
+    q: 'Do I need to be on the SPT app?',
+    a: 'No. The audit works on any Shopify parts store. If you use SPT, your ACES/PIES, ShowMeTheParts, or CSV fitment data is already structured, so fitment markup, vehicle landing pages, and feed mapping go faster.',
+  },
+  {
+    q: 'Should we block AI crawlers?',
+    a: 'That is a business decision we help you make. Many brands allow AI search and answer crawlers, which drive citations and traffic, while making a separate choice about training crawlers. We set the policy explicitly and check that bot protection isn’t blocking the crawlers you want.',
+  },
+  {
+    q: 'Can you guarantee we’ll be cited by ChatGPT, Claude, or Google AI?',
+    a: 'No one can guarantee placement in an AI answer. What we can do is remove the reasons you’re excluded, make your fitment and part data the easiest to use, and measure citation share across a tracked set of prompts so you can see the trend.',
+  },
+  {
+    q: 'How is it priced?',
+    a: 'The audit is a fixed-scope project, implementation is scoped from the roadmap, and the visibility program is a monthly retainer sized to your catalog and prompt set. Book a call and we’ll propose terms.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout
+  title="AI Search Optimization for Auto Parts — SPT"
+  description="Get your parts found, cited, and bought by AI. SPT audits and fixes technical SEO, structured data, fitment markup, AEO, and agentic commerce (UCP, WebMCP, OpenAI product feed) for automotive parts stores on Shopify."
+>
+  <JsonLd slot="head" data={[service, faqSchema]} />
+
+  <!-- ============ HERO ============ -->
+  <section class="section pt-12 sm:pt-20">
+    <div class="grid items-center gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em]" style="color: var(--action)">
+          AI Search Optimization
+        </p>
+        <h1 class="mt-3 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl" style="color: var(--text)">
+          Get your parts recommended by AI.
+        </h1>
+        <p class="lede mt-5 max-w-2xl">
+          Parts buyers now ask ChatGPT, Claude, Perplexity, and Google’s AI Mode what fits their vehicle. AI shopping agents are
+          starting to buy for them. We audit and fix your Shopify store so these engines can read your fitment, trust
+          your data, cite your parts, and check out at the right price.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="/demo/" class="btn btn-primary">Book an AI Search Audit</a>
+          <a href="#checklist" class="btn btn-secondary">See the checklist</a>
+        </div>
+
+        <ul class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm" style="color: var(--text-muted)">
+          <li class="inline-flex items-center gap-2">
+            <span class="inline-block h-2 w-2 rounded-full" style="background: var(--primary)"></span>
+            <strong style="color: var(--text)">Six graded areas</strong>
+          </li>
+          <li class="inline-flex items-center gap-2">
+            <span class="inline-block h-2 w-2 rounded-full" style="background: var(--primary)"></span>
+            <strong style="color: var(--text)">Fitment-aware</strong> schema
+          </li>
+          <li class="inline-flex items-center gap-2">
+            <span class="inline-block h-2 w-2 rounded-full" style="background: var(--primary)"></span>
+            <strong style="color: var(--text)">UCP · WebMCP · OpenAI feed</strong>
+          </li>
+        </ul>
+      </div>
+      <div class="lg:col-span-5">
+        <HeroVisual variant="ai-search" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ THE SHIFT ============ -->
+  <section style="background: var(--surface-2)">
+    <div class="section">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-6">
+          <span class="tag tag-spark">The new parts counter</span>
+          <h2 class="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">The question used to go to the counter. Now it goes to an AI.</h2>
+          <p class="lede mt-4">
+            AI assistants answer the fitment question first, then cite a few sources. When your fitment, part numbers,
+            and policies aren’t machine-readable, the AI cites a marketplace or a competitor, even when you make the part.
+          </p>
+        </div>
+        <div class="lg:col-span-6">
+          <ul class="space-y-3">
+            {prompts.map((p) => (
+              <li
+                class="ml-auto max-w-md rounded-2xl rounded-br-md border px-4 py-3 text-sm shadow-sm"
+                style="background: var(--surface); border-color: var(--border); color: var(--text)"
+              >{p}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY PARTS ARE DIFFERENT ============ -->
+  <section class="section">
+    <div class="max-w-3xl">
+      <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Why generic SEO misses parts catalogs.</h2>
+      <p class="lede mt-3">
+        Most SEO tools and agencies treat a parts store like any other catalog. Four things make yours different, and
+        they’re where AI engines decide whether to cite you.
+      </p>
+    </div>
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {partsProblems.map((p) => (
+        <div class="card">
+          <h3 class="text-lg font-bold" style="color: var(--text)">{p.title}</h3>
+          <p class="mt-2 text-sm" style="color: var(--text-muted)">{p.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ============ CHECKLIST ============ -->
+  <section id="checklist" style="background: var(--surface-2)" class="scroll-mt-20">
+    <div class="section">
+      <div class="max-w-3xl">
+        <span class="tag tag-primary">The audit checklist</span>
+        <h2 class="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">Six areas, graded. Every check tailored to parts.</h2>
+        <p class="lede mt-3">
+          We review your theme code and crawl your live store the way AI fetchers do: raw HTML, without running
+          JavaScript. Each area gets a letter grade, and every finding comes with evidence and a fix.
+        </p>
+      </div>
+      <div class="mt-8 grid gap-5 lg:grid-cols-2">
+        {checklist.map((c, i) => (
+          <div class="card">
+            <div class="flex items-baseline gap-3">
+              <span class="font-display text-2xl font-extrabold tracking-tight" style="color: var(--primary)">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="text-lg font-bold" style="color: var(--text)">{c.key}</h3>
+            </div>
+            <p class="mt-1 text-sm font-medium" style="color: var(--text-muted)">{c.summary}</p>
+            <ul class="mt-4 space-y-2 text-sm" style="color: var(--text)">
+              {c.items.map((item) => (
+                <li class="flex gap-3">
+                  <svg class="mt-0.5 h-4 w-4 flex-none" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <rect x="0.75" y="0.75" width="14.5" height="14.5" rx="4" stroke="var(--primary)" stroke-width="1.5" />
+                    <path d="M4.5 8.2l2.3 2.3 4.7-4.9" stroke="var(--primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AGENTIC COMMERCE ============ -->
+  <section class="section">
+    <div class="max-w-3xl">
+      <span class="tag tag-action">Agentic commerce</span>
+      <h2 class="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">Ready for AI agents that buy parts.</h2>
+      <p class="lede mt-3">
+        Agents don’t just cite your store; they add to cart and check out. The risk for parts sellers is an agent
+        buying the wrong part, or at a price your shoppers never see. We check all three agent channels.
+      </p>
+    </div>
+    <div class="mt-8 grid gap-5 lg:grid-cols-3">
+      {agentic.map((a) => (
+        <div class="card flex flex-col">
+          <h3 class="text-lg font-bold" style="color: var(--text)">{a.title}</h3>
+          <p class="mt-2 text-sm" style="color: var(--text-muted)">{a.body}</p>
+          <ul class="mt-4 space-y-2 border-t pt-4 text-sm" style="border-color: var(--border); color: var(--text)">
+            {a.items.map((item) => (
+              <li class="flex gap-3">
+                <span class="mt-1.5 inline-block h-2 w-2 flex-none rounded-full" style="background: var(--action)"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ============ ENGINES ============ -->
+  <section class="section pt-0">
+    <div class="max-w-3xl">
+      <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Every AI engine, by name.</h2>
+      <p class="lede mt-3">
+        Each engine has its own crawlers and its own route to your catalog. Blocking one bot doesn’t block the
+        others, so we make a decision for each one. A common choice is to allow search and user-requested fetches
+        and decide separately about training.
+      </p>
+    </div>
+    <div class="mt-8 overflow-x-auto rounded-2xl border" style="border-color: var(--border); background: var(--surface)">
+      <table class="w-full min-w-[720px] text-left text-sm">
+        <thead style="background: var(--surface-2)">
+          <tr>
+            {['Engine', 'Crawlers we configure', 'How it finds and sells your parts'].map((h) => (
+              <th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider" style="color: var(--text-subtle)">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {engines.map((e) => (
+            <tr class="border-t align-top" style="border-color: var(--border)">
+              <td class="px-4 py-3 font-semibold" style="color: var(--text)">{e.name}</td>
+              <td class="px-4 py-3" style="color: var(--text)">
+                <ul class="space-y-1">
+                  {e.bots.map((b) => <li><code class="text-xs">{b.split(' (')[0]}</code> <span style="color: var(--text-muted)">({b.split(' (')[1]}</span></li>)}
+                </ul>
+              </td>
+              <td class="px-4 py-3" style="color: var(--text-muted)">{e.reach}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ JSON-LD COVERAGE + EXAMPLE ============ -->
+  <section style="background: var(--surface-2)">
+    <div class="section">
+      <div class="max-w-3xl">
+        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Structured data for every page of a parts store.</h2>
+        <p class="lede mt-3">
+          Apps usually output the generic types. We map each content area to the schema that sets a parts brand apart,
+          as one connected graph that one owner maintains, so it survives app changes.
+        </p>
+      </div>
+      <div class="mt-8 overflow-x-auto rounded-2xl border" style="border-color: var(--border); background: var(--surface)">
+        <table class="w-full min-w-[720px] text-left text-sm">
+          <thead style="background: var(--surface-2)">
+            <tr>
+              {['Content area', 'What we ship', 'Data source'].map((h) => (
+                <th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider" style="color: var(--text-subtle)">{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {coverage.map((r) => (
+              <tr class="border-t align-top" style="border-color: var(--border)">
+                <td class="px-4 py-3 font-semibold" style="color: var(--text)">{r.area}</td>
+                <td class="px-4 py-3" style="color: var(--text)">{r.ship}</td>
+                <td class="px-4 py-3" style="color: var(--text-muted)">{r.source}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-10 grid items-start gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <h3 class="text-lg font-bold" style="color: var(--text)">What fitment-aware markup looks like</h3>
+          <p class="mt-2 text-sm" style="color: var(--text-muted)">
+            One product entity per URL, with part and interchange numbers, typed specs, the vehicles it fits, and the
+            warranty, return, and shipping terms an agent needs to quote. If you run SPT, it is generated from the
+            fitment data you already have.
+          </p>
+        </div>
+        <div class="lg:col-span-8">
+          <pre class="overflow-x-auto rounded-2xl border p-5 text-xs leading-relaxed" style="border-color: var(--border); background: var(--surface); color: var(--text)"><code>{productExample}</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DELIVERABLES ============ -->
+  <section class="section">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">What you get.</h2>
+        <p class="lede mt-3">
+          A report your team can act on the next morning, not a dashboard of generic warnings.
+        </p>
+        <ul class="mt-6 space-y-4">
+          {deliverables.map((d) => (
+            <li>
+              <div class="text-base font-semibold" style="color: var(--text)">{d.title}</div>
+              <p class="mt-1 text-sm" style="color: var(--text-muted)">{d.body}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="lg:col-span-7">
+        <div class="rounded-2xl border p-5 sm:p-6" style="border-color: var(--border); background: var(--surface-2)">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-subtle)">Sample scorecard</span>
+            <span class="tag">Illustrative</span>
+          </div>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2">
+            {sampleScores.map((s) => (
+              <div class="rounded-xl border p-4" style="border-color: var(--border); background: var(--surface)">
+                <div class="text-xs uppercase tracking-wider" style="color: var(--text-subtle)">{s.k}</div>
+                <div class="font-display text-2xl font-extrabold" style="color: var(--primary)">{s.v}</div>
+                <div class="mt-1 text-xs" style="color: var(--text-muted)">{s.n}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ENGAGEMENT ============ -->
+  <section style="background: var(--surface-2)">
+    <div class="section">
+      <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">How we work with you.</h2>
+      <p class="lede mt-3 max-w-3xl">
+        Start with the audit. Keep going as far as you want: we can fix what we find, connect your catalog to the agent
+        channels, and keep it from regressing.
+      </p>
+      <ol class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {engagement.map((p, i) => (
+          <li class="card">
+            <div
+              class="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold"
+              style="background: var(--primary); color: var(--primary-fg)"
+            >{i + 1}</div>
+            <div class="text-base font-semibold" style="color: var(--text)">{p.title}</div>
+            <p class="mt-2 text-sm" style="color: var(--text-muted)">{p.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ TIERS ============ -->
+  <section class="section">
+    <div class="max-w-3xl">
+      <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Three ways to engage.</h2>
+      <p class="lede mt-3">Scoped to your catalog size, theme, and the channels you sell through.</p>
+    </div>
+    <div class="mt-8 grid gap-5 lg:grid-cols-3">
+      {tiers.map((t) => (
+        <div
+          class="card flex flex-col"
+          style={t.highlight ? 'border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary)' : undefined}
+        >
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-lg font-bold" style="color: var(--text)">{t.name}</h3>
+            <span class={t.highlight ? 'tag tag-primary' : 'tag'}>{t.kind}</span>
+          </div>
+          <p class="mt-2 text-sm" style="color: var(--text-muted)">{t.body}</p>
+          <ul class="mt-4 flex-1 space-y-2 text-sm" style="color: var(--text)">
+            {t.points.map((pt) => (
+              <li class="flex gap-3">
+                <span class="mt-1.5 inline-block h-2 w-2 flex-none rounded-full" style="background: var(--primary)"></span>
+                <span>{pt}</span>
+              </li>
+            ))}
+          </ul>
+          <a href="/demo/" class={t.highlight ? 'btn btn-primary mt-6' : 'btn btn-secondary mt-6'}>Talk to us</a>
+        </div>
+      ))}
+    </div>
+    <p class="mt-6 max-w-3xl text-sm" style="color: var(--text-subtle)">
+      Already working with us on
+      <a href="/managed-commerce/" class="font-semibold" style="color: var(--primary)">Managed Commerce</a>?
+      AI search optimization can be added to your managed stack.
+    </p>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section style="background: var(--surface-2)">
+    <div class="section">
+      <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Frequently asked questions</h2>
+      <dl class="mt-8 grid gap-4 sm:grid-cols-2">
+        {faqs.map((f) => (
+          <div class="card">
+            <dt class="text-base font-semibold" style="color: var(--text)">{f.q}</dt>
+            <dd class="mt-2 text-sm" style="color: var(--text-muted)">{f.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <DualCTA
+    headline="Find out what AI sees when it reads your store."
+    subhead="Book an AI Search Audit. We’ll grade your store across six areas, show where AI engines and shopping agents lose your fitment data, and hand you a prioritized plan to fix it."
+    showDemoLink={false}
+  />
+</BaseLayout>
