@@ -23,7 +23,8 @@ interface Props {
     | 'shopify'
     | 'merchant'
     | 'about'
-    | 'pricing';
+    | 'pricing'
+    | 'ai-search';
   /** For 'data-sources': which source (0=XML, 1=API, 2=CSV) to emphasize. */
   highlight?: number;
   /** Pass-through classes for the outer figure. */
@@ -46,6 +47,7 @@ const BADGES: Record<string, string> = {
   merchant: 'Tax handled for you',
   about: 'One install per store',
   pricing: 'Two simple tiers',
+  'ai-search': 'Cited by AI answers',
 };
 const LABELS: Record<string, string> = {
   fitment: 'Vehicle qualifiers narrowing to a set of matching parts',
@@ -60,6 +62,7 @@ const LABELS: Record<string, string> = {
   merchant: 'Sales tax collected at checkout and remitted',
   about: 'A focused network around a single core',
   pricing: 'Two pricing tiers with Pro emphasized',
+  'ai-search': 'A shopper question answered by AI, citing a fitment-verified part from structured data',
 };
 const resolvedBadge = badge === undefined ? (BADGES[variant] ?? null) : badge;
 const label = LABELS[variant] ?? 'Illustration';
@@ -514,6 +517,59 @@ const label = LABELS[variant] ?? 'Illustration';
             <g filter="url(#hv-card)">
               <path d="M356 132 l34 14 v26 c0 26 -18 40 -34 48 c-16 -8 -34 -22 -34 -48 v-26 z" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2" />
               <path d="M342 182 l9 9 18 -20" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            </g>
+          </g>
+        )}
+
+        {/* ============ AI SEARCH (question → cited answer → part) ============ */}
+        {variant === 'ai-search' && (
+          <g>
+            {/* shopper prompt bubble */}
+            <g filter="url(#hv-card)">
+              <rect x="34" y="40" width="250" height="48" rx="24" fill="var(--surface)" stroke="var(--border)" />
+              <g stroke="var(--primary)" stroke-width="2" fill="none">
+                <path d="M54 72 h24 l-4 -10 h-14 z" />
+                <circle cx="60" cy="74" r="3" fill="var(--primary)" />
+                <circle cx="72" cy="74" r="3" fill="var(--primary)" />
+              </g>
+              <rect x="92" y="58" width="128" height="10" rx="5" fill="var(--text)" opacity="0.4" />
+              <rect x="226" y="58" width="38" height="10" rx="5" fill="var(--primary)" opacity="0.55" />
+            </g>
+            {/* AI answer card */}
+            <g filter="url(#hv-card)">
+              <rect x="92" y="108" width="314" height="132" rx="16" fill="var(--surface)" stroke="var(--border)" />
+              <circle cx="118" cy="134" r="11" fill="var(--spark)" />
+              <path d="M118 127 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 z" fill="var(--surface)" />
+              <rect x="140" y="129" width="150" height="10" rx="5" fill="var(--text)" opacity="0.4" />
+              <rect x="112" y="156" width="270" height="8" rx="4" fill="var(--text-subtle)" opacity="0.3" />
+              <rect x="112" y="172" width="226" height="8" rx="4" fill="var(--text-subtle)" opacity="0.3" />
+              {/* citation chip */}
+              <rect x="112" y="196" width="128" height="26" rx="13" fill="var(--primary-soft)" stroke="var(--primary)" />
+              <circle cx="128" cy="209" r="5" fill="var(--primary)" />
+              <rect x="140" y="205" width="86" height="8" rx="4" fill="var(--primary)" opacity="0.7" />
+              <rect x="252" y="196" width="72" height="26" rx="13" fill="var(--surface-2)" stroke="var(--border)" />
+              <rect x="266" y="205" width="44" height="8" rx="4" fill="var(--text-subtle)" opacity="0.35" />
+            </g>
+            {/* citation → product connector */}
+            <path d="M176 222 C 176 262 206 284 236 284" stroke="var(--primary)" stroke-width="2" opacity="0.5" fill="none" marker-end="url(#hv-arrow)" />
+            {/* structured data token */}
+            <g filter="url(#hv-card)" opacity="0.9">
+              <rect x="34" y="262" width="96" height="56" rx="12" fill="var(--surface)" stroke="var(--border)" />
+              <text x="50" y="297" font-family="ui-monospace, monospace" font-size="20" font-weight="700" fill="var(--action)">{'{ }'}</text>
+              <rect x="92" y="284" width="26" height="6" rx="3" fill="var(--text-subtle)" opacity="0.35" />
+              <rect x="92" y="296" width="18" height="6" rx="3" fill="var(--text-subtle)" opacity="0.35" />
+            </g>
+            {/* product card with fitment check */}
+            <g filter="url(#hv-card)">
+              <rect x="240" y="256" width="166" height="72" rx="14" fill="var(--surface)" stroke="var(--primary)" stroke-width="1.5" />
+              <rect x="254" y="268" width="48" height="48" rx="8" fill="var(--primary-soft)" />
+              <circle cx="278" cy="292" r="13" fill="none" stroke="var(--primary)" stroke-width="3" opacity="0.6" />
+              <circle cx="278" cy="292" r="4" fill="var(--primary)" opacity="0.6" />
+              <rect x="314" y="274" width="74" height="9" rx="4.5" fill="var(--text)" opacity="0.4" />
+              <rect x="314" y="290" width="50" height="7" rx="3.5" fill="var(--text-subtle)" opacity="0.3" />
+              <circle cx="322" cy="309" r="7" fill="var(--primary)" />
+              <path d="M318.5 309 l2.5 2.5 4.5 -4.5" stroke="var(--primary-fg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="334" y="305" width="44" height="8" rx="4" fill="var(--primary)" opacity="0.55" />
             </g>
           </g>
         )}
